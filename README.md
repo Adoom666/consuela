@@ -4,15 +4,17 @@
 
 ### Stop talking to a boring glowing orb. Put unhinged cartoon voice assistants directly on your Mac desktop.
 
-**Windowless, transparent cartoon characters that literally walk out onto your screen, roast your thermostat, flip your Home Assistant lights, boss around your Carnivore AI coding agents, and clone any voice 100% locally on Apple Silicon.**
+**Windowless, transparent cartoon characters that literally walk out onto your screen, roast your thermostat, flip your Home Assistant lights, boss around your [Carnivore.ai](https://carnivore.ai) AI coding agents, and clone any voice 100% locally on Apple Silicon.**
 
-![Consuela Cast — Consuela, Kerry King, Spaceman, Ren Höek, and Stimpy](docs/screenshots/hero-cast.png)
+[![Watch Consuela in Action — All 5 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://github.com/Adoom666/consuela/releases/download/v1.0.0/consuela-demo.mp4)
+
+**▲ Click the image above to watch the 45-second action demo with sound** *(all 5 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Direct MP4](docs/demo/consuela-demo.mp4)
 
 <p>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-111216?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="Local Qwen3-TTS" src="https://img.shields.io/badge/Voice-100%25%20Local%20Qwen3--TTS-5AB2FF?style=for-the-badge" />
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-Direct%20Control-34D399?style=for-the-badge&logo=homeassistant&logoColor=white" />
-  <img alt="Carnivore MCP" src="https://img.shields.io/badge/Carnivore-MCP%20Agent%20Links-A78BFA?style=for-the-badge" />
+  <a href="https://carnivore.ai"><img alt="Carnivore.ai MCP" src="https://img.shields.io/badge/Carnivore.ai-MCP%20Agent%20Links-A78BFA?style=for-the-badge" /></a>
   <img alt="Plugin System" src="https://img.shields.io/badge/Plugins-.consuelachar%20Bundles-F59E0B?style=for-the-badge" />
 </p>
 
@@ -27,6 +29,8 @@ Because yelling at Siri to turn off the office lights only to hear *"I found som
 With **Consuela**, you just say a character's name out loud — **"Consuela!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Hey Ren!"**, **"Stimpy!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery Slayer solo, ripping a cosmic space bong, having a neurotic chihuahua meltdown), lip-syncs their answer in their own cloned voice, and walks right back off screen.
 
 Mac on mute during a Zoom call? They automatically pop a **comic-book speech bubble** right next to their mouth instead of blowing up your meeting.
+
+![Consuela Cast — Consuela, Kerry King, Spaceman, Ren Höek, and Stimpy](docs/screenshots/hero-cast.png)
 
 ---
 
@@ -47,9 +51,9 @@ Mac on mute during a Zoom call? They automatically pop a **comic-book speech bub
 You don't need a crazy homelab to use this. Flip switches in the native macOS Settings window for whatever you run:
 
 - **Home Assistant Only:** Direct local REST control (`~600ms`) for lights, switches, thermostats, RGB effects/colors, fans, locks, media players — with parallel execution and real state readback so they never lie and say a light turned on when it didn't.
-- **Carnivore MCP Only:** Pin any character to a specific **Company → Project → Agent** in [Carnivore](https://github.com/Adoom666) (or spawn a `+ New Agent` right from Settings). Asleep agents wake up automatically, send progress updates, and report back onto your desktop in character when the job finishes.
-- **Both Together (The Dream):** Smart-home commands execute straight against Home Assistant instantaneously; coding, research, and complex asks automatically dispatch to that character's linked Carnivore agent.
-- **Bonus — Built-In MCP Server (`mcp_server.py`):** Hook Claude Code, Codex, Antigravity, or any MCP agent up to Consuela so your agents can pop a cartoon onto your screen to announce finished builds, failed tests, or tell you a joke.
+- **[Carnivore.ai](https://carnivore.ai) MCP Only:** Pin any character to a specific **Company → Project → Agent** in [Carnivore.ai](https://carnivore.ai) (or spawn a `+ New Agent` right from Settings). Asleep agents wake up automatically, send progress updates, and report back onto your desktop in character when the job finishes.
+- **Both Together (The Dream):** Smart-home commands execute straight against Home Assistant instantaneously; coding, research, and complex asks automatically dispatch to that character's linked [Carnivore.ai](https://carnivore.ai) agent.
+- **Bonus — Built-In MCP Server (`mcp_server.py`):** Hook Claude Code, Codex, Antigravity, or [Carnivore.ai](https://carnivore.ai) up to Consuela so your agents can pop a cartoon onto your screen to announce finished builds, failed tests, or tell you a joke.
 
 ---
 
@@ -58,7 +62,7 @@ You don't need a crazy homelab to use this. Flip switches in the native macOS Se
 Click the broom icon in your menu bar → **Settings... (`⌘,`)**:
 
 ### 1. Clean Connections (Keychain-Locked)
-Enable Home Assistant, Carnivore, or both. Every token and API key lives strictly in **macOS Keychain** — never plaintext JSON.
+Enable Home Assistant, [Carnivore.ai](https://carnivore.ai), or both. Every token and API key lives strictly in **macOS Keychain** — never plaintext JSON.
 
 ![Consuela Settings — Connections](docs/screenshots/settings-connections.png)
 
@@ -67,8 +71,8 @@ Browse built-ins and imported `.consuelachar` plugins as portrait cards, hit **V
 
 ![Consuela Settings — Characters Gallery](docs/screenshots/settings-characters.png)
 
-### 3. Per-Character Carnivore Agent Links (+ New Agent)
-Pick a character at the top, browse your live **Companies → Projects → Agents** hierarchy, click **Pin** to permanently link them (sleeping agents auto-wake!), or hit **+ New Agent** to spin up a fresh agent right inside any project.
+### 3. Per-Character [Carnivore.ai](https://carnivore.ai) Agent Links (+ New Agent)
+Pick a character at the top, browse your live **Companies → Projects → Agents** hierarchy from [Carnivore.ai](https://carnivore.ai), click **Pin** to permanently link them (sleeping agents auto-wake!), or hit **+ New Agent** to spin up a fresh agent right inside any project.
 
 ![Consuela Settings — Agent Links](docs/screenshots/settings-agents.png)
 
@@ -105,7 +109,7 @@ cd consuela
 
 1. Click the **broom icon** in your macOS menu bar → **Settings... (`⌘,`)**.
 2. Open **AI Router & Speech Keys** and paste your **OpenRouter API key**.
-3. Toggle **Home Assistant** and/or **Carnivore MCP** on, paste your URL + token, click **Test Connection**, and hit **Save & Apply**.
+3. Toggle **Home Assistant** and/or **[Carnivore.ai](https://carnivore.ai) MCP** on, paste your URL + token, click **Test Connection**, and hit **Save & Apply**.
 4. Approve macOS Microphone & Speech permissions when prompted — then say **"Consuela!"**, **"Hey Kerry!"**, or **"Spaceman!"** out loud and watch them stroll onto your screen.
 
 > **Tip:** Click the broom icon anytime to pick which monitor they walk out on, left or right edge, adjust their height with the small-to-giant slider, or hit **Hide Character** to send them packing.
@@ -145,7 +149,7 @@ skills/make-consuela-character/
 ### How to Use the Skill
 
 1. Copy `skills/make-consuela-character` into your agent's skills folder (e.g. `~/.agents/skills/make-consuela-character` or `~/.claude/skills/make-consuela-character`).
-2. Tell Claude Code, Codex, Antigravity, or Cursor:
+2. Tell Claude Code, Codex, Antigravity, [Carnivore.ai](https://carnivore.ai), or Cursor:
    > *"Use the `make-consuela-character` skill to create a `<Character Name>` character for Consuela."*
 3. Your agent will design the prompt, generate the sprite sheets, run `slice_sprites.py` for clean transparent cutouts, synthesize a custom local voice with `synth_voice.py`, pack `<id>.consuelachar` with `pack_character.py`, and live-import it straight into your running app!
 4. Love what you made? Submit a PR to add your `.consuelachar` to `community-characters/` — see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -154,7 +158,7 @@ skills/make-consuela-character/
 
 ## Optional: Hook Up the MCP Server for Your Coding Agents
 
-Add Consuela as a stdio MCP server in Claude Code, Codex, Antigravity, or Carnivore so your agents can physically walk onto your screen to report results:
+Add Consuela as a stdio MCP server in Claude Code, Codex, Antigravity, or [Carnivore.ai](https://carnivore.ai) so your agents can physically walk onto your screen to report results:
 
 ```json
 {
@@ -180,6 +184,7 @@ Tools exposed:
 - **Overlay & Settings UI:** Native macOS Swift + SwiftUI (`ConsuelaApp.swift`, `ConsuelaSettings.swift`, `ConsuelaCharactersGallery.swift`, `ConsuelaCarnivoreAgents.swift`) — zero Electron bloat, borderless click-through transparent `NSWindow`, real-time amplitude lip-sync, `AVAudioEngine` + optional Deepgram Flux WebSocket STT.
 - **Local Voice Engine:** `server.py` + `tts_engine.py` running `Qwen3-TTS-12Hz-0.6B-Base-8bit` on Apple Silicon MLX with live streaming PCM + SHA256 phrase caching (0ms switch between unlimited characters on one warm model).
 - **Modular Plugin Registry:** `character_registry.py` with strict Zip Slip protection, symlink rejection, PNG/WAV magic-header checks, and hot SSE reload into the running menubar & wake-word listener.
+- **[Carnivore.ai](https://carnivore.ai) Integration:** `carnivore_client.py` + `agent_watcher.py` connect over local Streamable-HTTP MCP to pin per-character agents, auto-wake asleep sessions, and stream two-step progress/final callbacks back onto your desktop.
 - **Security:** `config_store.py` stores non-secret preferences in `~/.config/consuela/config.json` (`0600`) and keeps all tokens/keys strictly in macOS Keychain via `/usr/bin/security`.
 
 ---

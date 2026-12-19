@@ -1,6 +1,6 @@
 ---
 name: make-consuela-character
-description: End-to-end all-in-one skill for creating, voicing, packaging, testing, and submitting a brand-new modular `.consuelachar` character plugin for Consuela (the macOS cartoon desktop voice assistant for Home Assistant and Carnivore). Use whenever a user wants to create a new Consuela character, make a `.consuelachar` plugin, turn a cartoon/persona into a desktop assistant character, or submit a community character PR to the Consuela repo.
+description: End-to-end all-in-one skill for creating, voicing, packaging, testing, and submitting a brand-new modular `.consuelachar` character plugin for Consuela (the macOS cartoon desktop voice assistant for Home Assistant and Carnivore.ai). Use whenever a user wants to create a new Consuela character, make a `.consuelachar` plugin, turn a cartoon/persona into a desktop assistant character, or submit a community character PR to the Consuela repo.
 ---
 
 # Make a Consuela Character (`.consuelachar`)
