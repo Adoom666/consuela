@@ -6,9 +6,9 @@
 
 **Windowless, transparent cartoon characters that literally walk out onto your screen, roast your thermostat, flip your Home Assistant lights, boss around your [Carnivore.ai](https://carnivore.ai) AI coding agents, and clone any voice 100% locally on Apple Silicon.**
 
-[![Watch Consuela in Action — All 5 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://github.com/Adoom666/consuela/releases/download/v1.0.0/consuela-demo.mp4)
+[![Watch Consuela in Action — All 5 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://adoom666.github.io/consuela/)
 
-**▲ Click the image above to watch the 45-second action demo with sound** *(all 5 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Direct MP4](docs/demo/consuela-demo.mp4)
+**▲ Click the image above to play the 45-second action demo in your browser with sound** *(all 5 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Open Player](https://adoom666.github.io/consuela/) · [Download MP4](https://github.com/Adoom666/consuela/releases/download/v1.0.0/consuela-demo.mp4)
 
 <p>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-111216?style=for-the-badge&logo=apple&logoColor=white" />
