@@ -4,7 +4,7 @@
 #   ./say "No... no... Deploy finished." no_no auto consuela
 #   ./say "Whoa... duuude, deploy is orbiting cleanly." smoke auto psychonaut
 set -euo pipefail
-MSG="${1:-Mr. Adam. We need more Lemon Pledge.}"
+MSG="${1:-Mr. Adam. We need more lemon spray.}"
 ANIM="${2:-idle}"
 BUBBLE="${3:-auto}"
 CHAR="${4:-consuela}"

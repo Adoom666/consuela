@@ -136,7 +136,7 @@ final class ConsuelaAppDelegate: NSObject, NSApplicationDelegate, AVAudioPlayerD
     var expectFollowUp: Bool = false
 
     let consuelaWakeWords = ["consuela", "consuelo", "conswela", "consweela", "consuala", "consuella"]
-    let kerryWakeWords = ["hey kerry", "hey carrie", "hey carey", "hey keri", "hey carry", "hey gary", "hey terry", "kerry king", "carrie king"]
+    let kerryWakeWords = ["hey kerry", "hey carrie", "hey carey", "hey keri", "hey carry", "hey gary", "hey terry", "kerry shred", "carrie shred"]
     let psychonautWakeWords = ["spaceman", "hey spaceman", "space man", "hey space man", "psychonaut", "hey psychonaut", "psycho knot", "psycho not", "psycho naught", "psycho nut", "saiko knot", "cyco knot", "hey psycho knot", "hey psycho not", "hey psycho naught"]
 
     func appLog(_ msg: String) {
@@ -352,7 +352,7 @@ final class ConsuelaAppDelegate: NSObject, NSApplicationDelegate, AVAudioPlayerD
             }
         }
 
-        // Kerry King (Slayer) sprites
+        // Kerry Shred sprites
         let kDir = baseDir + "/kerry"
         kerryWalkFrames = (0..<4).compactMap { NSImage(contentsOfFile: kDir + "/walk_\($0).png") }
         kerryIdleFrame = NSImage(contentsOfFile: kDir + "/idle.png")
@@ -802,9 +802,9 @@ final class ConsuelaAppDelegate: NSObject, NSApplicationDelegate, AVAudioPlayerD
         if activeCharacter == "psychonaut" {
             prompt = "Say hello to Adam like a super stoned astronaut floating in space and ask what lights or tunes he wants."
         } else if activeCharacter == "kerry" {
-            prompt = "Say hello to Adam in Slayer style and ask what lights or music he wants cranked up."
+            prompt = "Say hello to Adam in thrash-metal shredder style and ask what lights or music he wants cranked up."
         } else {
-            prompt = "Say hello to Mr. Adam and remind him you need more Lemon Pledge."
+            prompt = "Say hello to Mr. Adam and remind him you need more lemon spray."
         }
         walkIn {
             self.sendToBackend(text: prompt)
@@ -843,7 +843,7 @@ final class ConsuelaAppDelegate: NSObject, NSApplicationDelegate, AVAudioPlayerD
             } else if activeCharacter == "kerry" {
                 msg = "Audio is muted, man. Still shredding though."
             } else {
-                msg = "No... no... Audio is muted, Mr. Adam. We need more Lemon Pledge."
+                msg = "No... no... Audio is muted, Mr. Adam. We need more lemon spray."
             }
             walkIn {
                 self.sendPreviewSpeak(
@@ -866,7 +866,7 @@ final class ConsuelaAppDelegate: NSObject, NSApplicationDelegate, AVAudioPlayerD
             "media": "Okay, Mr. Adam. TV and music ready.",
             "no_no": "No... no... No English, Mr. Adam.",
         ]
-        let line = sampleLines[key] ?? "No... no... We need more Lemon Pledge."
+        let line = sampleLines[key] ?? "No... no... We need more lemon spray."
         walkIn {
             self.sendPreviewSpeak(text: line, animation: key, showBubble: "auto")
         }

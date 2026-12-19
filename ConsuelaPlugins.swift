@@ -145,7 +145,7 @@ extension ConsuelaAppDelegate {
         // Built-ins first (always available even if backend is still booting)
         let builtIns: [(String, String)] = [
             ("consuela", "Consuela (say 'Consuela')"),
-            ("kerry", "Kerry King — Slayer (say 'Hey Kerry')"),
+            ("kerry", "Kerry Shred — Thrash Metal (say 'Hey Kerry')"),
             ("psychonaut", "Spaceman — Stoned Astronaut (say 'Spaceman')"),
         ]
         var added = Set<String>()

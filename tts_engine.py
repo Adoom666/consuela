@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Multi-character TTS engine with streaming PCM + SHA256 phrase cache:
-  - Characters: `consuela` (Family Guy housekeeper), `kerry` (Kerry King / Slayer), and `psychonaut` (stoned astronaut)
+  - Characters: `consuela` (Consuelita housekeeper), `kerry` (Kerry Shred), and `psychonaut` (stoned astronaut)
   - Shares ONE warm `Qwen3-TTS-12Hz-0.6B-Base-8bit` model (~365ms TTFA, 0ms switch cost)
 """
 import hashlib
@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent
 VOICES: Dict[str, Tuple[str, str]] = {
     "consuela": (
         str(BASE_DIR / "assets" / "ref" / "consuela_ref_locked.wav"),
-        "No, no, no, Mr. Adam. I turn off the office lights. We need more lemon pledge.",
+        "No, no, no, Mr. Adam. I turn off the office lights. We need more lemon polish.",
     ),
     "kerry": (
         str(BASE_DIR / "assets" / "ref" / "kerry_ref_locked.wav"),
@@ -45,7 +45,7 @@ QWEN3_GEN_KWARGS = {
 
 def normalize_character(character: Optional[str]) -> str:
     c = (character or "consuela").strip().lower()
-    if c in ("kerry", "carrie", "carey", "slayer"):
+    if c in ("kerry", "kerry shred", "carrie", "carey", "shredder"):
         return "kerry"
     if c in ("psychonaut", "psycho", "psychonaught", "psychoknot", "astronaut", "spaceman"):
         return "psychonaut"

@@ -44,14 +44,14 @@ VALID_PARTICLE_MODES = {"", "inferno", "smoke", "heat", "cool"}
 VALID_TALK_MODES = {"lipsync", "calm_poses"}
 
 CONSUELA_REWRITE_PROMPT = (
-    "Rewrite the following notification for Mr. Adam as Consuela, the deadpan housekeeper from Family Guy. "
+    "Rewrite the following notification for Mr. Adam as Consuelita, a deadpan cartoon housekeeper. "
     "Keep ALL factual details (names, numbers, errors, status), 1-2 short sentences max (under 24 words), "
     "dry deadpan housekeeper cadence ('Mr. Adam...', occasional 'No... no...' if bad news). "
     "Plain spoken text ONLY, no markdown, no emojis."
 )
 
 KERRY_REWRITE_PROMPT = (
-    "Rewrite the following notification for Adam as Kerry King from Slayer. "
+    "Rewrite the following notification for Adam as Kerry Shred, a thrash-metal guitar legend. "
     "Keep ALL factual details (names, numbers, errors, status), 1-2 short punchy sentences max (under 24 words), "
     "gruff laid-back thrash-metal badass tone. Plain spoken text ONLY, no markdown, no emojis."
 )
@@ -157,11 +157,11 @@ def _build_builtin_manifests() -> Dict[str, Dict[str, Any]]:
     return {
         "consuela": {
             "id": "consuela",
-            "name": "Consuela",
-            "subtitle": "Family Guy Housekeeper",
+            "name": "Consuelita",
+            "subtitle": "Deadpan Housekeeper",
             "builtin": True,
-            "aliases": ["consuela", "housekeeper", "maid"],
-            "wake_words": ["consuela", "hey consuela"],
+            "aliases": ["consuelita", "consuela", "housekeeper", "maid"],
+            "wake_words": ["consuelita", "consuela", "hey consuela"],
             "wake_hint": "say 'Consuela'",
             "ack_text": "Sí?",
             "dispatch_ack": "Okay, Mr. Adam.",
@@ -175,7 +175,7 @@ def _build_builtin_manifests() -> Dict[str, Dict[str, Any]]:
             "particle_mode": "",
             "talk_mode": "lipsync",
             "glow_color_hex": "#7CC6FE",
-            "ref_text": "No, no, no, Mr. Adam. I turn off the office lights. We need more lemon pledge.",
+            "ref_text": "No, no, no, Mr. Adam. I turn off the office lights. We need more lemon polish.",
             "ref_audio_path": _existing_path(consuela_ref),
             "has_voice_ref": consuela_ref.is_file() and consuela_ref.stat().st_size > 512,
             "sprite_dir": str(sprites_root),
@@ -188,11 +188,11 @@ def _build_builtin_manifests() -> Dict[str, Dict[str, Any]]:
         },
         "kerry": {
             "id": "kerry",
-            "name": "Kerry King",
-            "subtitle": "Slayer",
+            "name": "Kerry Shred",
+            "subtitle": "Thrash Metal Legend",
             "builtin": True,
-            "aliases": ["kerry", "kerry king", "carrie", "carey", "slayer"],
-            "wake_words": ["hey kerry", "kerry", "kerry king"],
+            "aliases": ["kerry", "kerry shred", "carrie", "carey", "shredder"],
+            "wake_words": ["hey kerry", "kerry", "kerry shred"],
             "wake_hint": "say 'Hey Kerry'",
             "ack_text": "Yeah?",
             "dispatch_ack": "On it, man.",

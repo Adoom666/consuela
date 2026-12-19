@@ -45,7 +45,7 @@ TOOLS = [
         "name": "consuela_notify",
         "description": (
             "Have Consuela walk onto the user's Mac screen and deliver a spoken notification in her "
-            "Family Guy housekeeper voice. If Mac system audio is muted, she automatically displays "
+            "deadpan cartoon housekeeper voice. If Mac system audio is muted, she automatically displays "
             "a cartoon speech bubble instead so the message is never missed."
         ),
         "inputSchema": {
@@ -69,7 +69,7 @@ TOOLS = [
                         "lights_off (bulb on->off), all_off (broom + unplugged cord), climate, "
                         "climate_heat (sun + flames), climate_cool (snowflakes + shiver), lookup "
                         "(magnifying glass + clipboard), media (TV remote), no_no (finger wag for "
-                        "alerts/errors/refusals), clean (window wiping), shred (Kerry King guitar flames), "
+                        "alerts/errors/refusals), clean (window wiping), shred (Kerry Shred guitar flames), "
                         "or smoke (Psychonaut looking around puffing smoke + coughing)."
                     ),
                 },
@@ -110,7 +110,7 @@ TOOLS = [
                 "animation": {
                     "type": "string",
                     "enum": ANIMATIONS,
-                    "description": "Animation to perform (e.g. 'clean' for Consuela window wiping, 'shred' for Kerry King shredding guitar in flames, 'smoke' for Psychonaut looking around puffing smoke + coughing, 'no_no', 'lights_on', 'lights_off', 'all_off', 'climate_heat', 'climate_cool', 'lookup', 'media').",
+                    "description": "Animation to perform (e.g. 'clean' for Consuela window wiping, 'shred' for Kerry Shred shredding guitar in flames, 'smoke' for Psychonaut looking around puffing smoke + coughing, 'no_no', 'lights_on', 'lights_off', 'all_off', 'climate_heat', 'climate_cool', 'lookup', 'media').",
                 },
                 "character": {
                     "type": "string",

@@ -644,7 +644,7 @@ class CarnivoreMCPClient:
                     return norm
             except Exception:
                 pass
-        if raw in ("kerry", "carrie", "carey", "slayer"):
+        if raw in ("kerry", "kerry shred", "carrie", "carey", "shredder"):
             return "kerry"
         if raw in ("spaceman", "psychonaut", "psycho", "psychonaught", "psychoknot", "astronaut"):
             return "psychonaut"

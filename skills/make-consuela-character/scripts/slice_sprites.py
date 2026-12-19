@@ -13,7 +13,7 @@ Guarantees ZERO talking/animation jitter:
   3. Foot-centroid horizontal registration & shared ground baseline across walk/idle/talk/think.
   4. Mouth-lock stabilization (--lock-talk-body, ON by default): aligns each talk_1..3 head
      onto idle.png via 2D normalized cross-correlation and blends ONLY the mouth/jaw region
-     onto idle.png's frozen body — matching built-in Consuela & Kerry King (0.0px body shake).
+     onto idle.png's frozen body — matching built-in Consuelita & Kerry Shred (0.0px body shake).
 """
 import argparse
 import math

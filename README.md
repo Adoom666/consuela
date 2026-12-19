@@ -26,11 +26,11 @@
 
 Because yelling at Siri to turn off the office lights only to hear *"I found some web results for 'orifice fights'"* is a crime against humanity.
 
-With **Consuela**, you just say a character's name out loud — **"Consuela!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Cartman!"**, **"Hey Rick!"**, **"Morty!"**, **"Stimpy!"**, **"Trump!"**, **"Krampus!"**, **"Wizard!"**, **"Sakura!"**, **"Overlord!"**, **"Vex!"**, **"Igor!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery Slayer solo, ripping a cosmic space bong, munching Cheesy Poofs, tinkering with a portal gun, biting fingernails, smashing the History Eraser Button, rattling iron chains, levitating with a rainbow orb, pulling a sparking Frankenstein breaker switch), lip-syncs their answer in their own cloned voice, and walks right back off screen.
+With **Consuela**, you just say a character's name out loud — **"Consuelita!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Cartkid!"**, **"Doc Ricky!"**, **"Marty!"**, **"Stumpy!"**, **"Donnie!"**, **"Krampus!"**, **"Wizard!"**, **"Sakura!"**, **"Overlord!"**, **"Vex!"**, **"Igor!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery thrash-metal solo, ripping a cosmic space bong, munching cheese puffs, dialing a portal gun, biting fingernails, hovering over a big red button, rattling iron chains, swirling a rainbow crystal orb, swirling a bubbling green brain flask), lip-syncs their answer in their own cloned voice, and walks right back off screen.
 
 Mac on mute during a Zoom call? They automatically pop a **comic-book speech bubble** right next to their mouth instead of blowing up your meeting.
 
-![Consuela 14-Character Cast — Consuela, Kerry King, Spaceman, Cartman, Rick, Morty, Stimpy, Trump, Krampus, Cosmic Wizard, Sakura, Lord Malakor, Vex, and Igor](docs/screenshots/hero-cast.png)
+![Consuela 14-Character Cast — Consuelita, Kerry Shred, Spaceman, Cartkid, Doc Ricky, Marty, Stumpy, Donnie Deals, Krampus, Cosmic Wizard, Sakura, Lord Malakor, Vex, and Igor](docs/screenshots/hero-cast.png)
 
 ---
 
@@ -38,11 +38,11 @@ Mac on mute during a Zoom call? They automatically pop a **comic-book speech bub
 
 | Character | Wake Phrase | Vibe | Thinking Animation |
 | :--- | :--- | :--- | :--- |
-| **Consuela** | `"Consuela"` | Deadpan housekeeper. *"No... no... I turn off office lights."* | Wipes your desktop like a dirty window with Lemon Pledge |
-| **Kerry King** | `"Hey Kerry"` | Slayer thrash-metal legend. *"Hell yeah, lights are dead."* | Headbangs & shreds guitar while inferno flames erupt |
+| **Consuelita** | `"Consuelita"` / `"Consuela"` | Deadpan housekeeper. *"No... no... I turn off office lights."* | Wipes your desktop like a dirty window with lemon spray |
+| **Kerry Shred** | `"Hey Kerry"` | Thrash-metal guitar legend. *"Hell yeah, lights are dead."* | Headbangs & shreds guitar while inferno flames erupt |
 | **Spaceman** | `"Spaceman"` | Deep-voiced stoned astronaut drifting in orbit. *"Whoa... duuude."* | Rips a space bong through his spacesuit with smoke & coughs |
 
-...plus **11 ready-to-import community characters** (`Cartman`, `Rick`, `Morty`, `Stimpy`, `Trump`, `Krampus`, `Cosmic Wizard`, `Sakura`, `Lord Malakor`, `Vex`, `Igor`) waiting in `community-characters/` — and two all-in-one AI skills to conjure literally *anyone* else in 5 minutes!
+...plus **11 ready-to-import community characters** (`Cartkid`, `Doc Ricky`, `Marty`, `Stumpy`, `Donnie Deals`, `Krampus`, `Cosmic Wizard`, `Sakura`, `Lord Malakor`, `Vex`, `Igor`) waiting in `community-characters/` — and two all-in-one AI skills to conjure literally *anyone* else in 5 minutes!
 
 ---
 
@@ -124,11 +124,11 @@ To install any character below: **Download the `.consuelachar` file → Menu Bar
 
 | Preview | Character | Wake Phrase | Vibe | Download |
 | :---: | :--- | :--- | :--- | :--- |
-| <img src="community-characters/cartman/preview.png" height="84" alt="Cartman" /> | **Cartman** | `"Cartman"` | Bossy, snarky fourth-grader who munches Cheesy Poofs while running your smart home. *"Respect my authoritah!"* | [cartman.consuelachar](community-characters/cartman/cartman.consuelachar) |
-| <img src="community-characters/rick/preview.png" height="84" alt="Rick" /> | **Rick** | `"Hey Rick"` | Cynical sci-fi genius grandpa tinkering with his portal gun while roasting your test suite. | [rick.consuelachar](community-characters/rick/rick.consuelachar) |
-| <img src="community-characters/morty/preview.png" height="84" alt="Morty" /> | **Morty** | `"Morty"` | Nervous, stuttering sidekick panicking while flipping your lights and pinging your agents. *"Aw geez!"* | [morty.consuelachar](community-characters/morty/morty.consuelachar) |
-| <img src="community-characters/stimpy/preview.png" height="84" alt="Stimpy" /> | **Stimpy** | `"Stimpy"` | Lovable goofy cartoon cat obsessing over the History Eraser Button. *"Happy happy joy joy!"* | [stimpy.consuelachar](community-characters/stimpy/stimpy.consuelachar) |
-| <img src="community-characters/trump/preview.png" height="84" alt="Trump" /> | **Trump** | `"Trump"` | Lighthearted caricature flexing accordion hands and bragging about your tremendous builds. | [trump.consuelachar](community-characters/trump/trump.consuelachar) |
+| <img src="community-characters/cartkid/preview.png" height="84" alt="Cartkid" /> | **Cartkid** | `"Cartkid"` | Bossy, snarky fourth-grader who munches cheese puffs while running your smart home. *"Respect my authority!"* | [cartkid.consuelachar](community-characters/cartkid/cartkid.consuelachar) |
+| <img src="community-characters/doc_ricky/preview.png" height="84" alt="Doc Ricky" /> | **Doc Ricky** | `"Doc Ricky"` | Cynical sci-fi genius grandpa dialing his glowing portal gun while roasting your test suite. | [doc_ricky.consuelachar](community-characters/doc_ricky/doc_ricky.consuelachar) |
+| <img src="community-characters/marty/preview.png" height="84" alt="Marty" /> | **Marty** | `"Marty"` | Nervous, stuttering sidekick biting his nails while flipping your lights and pinging your agents. *"Aw geez!"* | [marty.consuelachar](community-characters/marty/marty.consuelachar) |
+| <img src="community-characters/stumpy/preview.png" height="84" alt="Stumpy" /> | **Stumpy** | `"Stumpy"` | Lovable goofy cartoon cat hovering nervously over a big shiny red button. *"Oh boy, oh boy!"* | [stumpy.consuelachar](community-characters/stumpy/stumpy.consuelachar) |
+| <img src="community-characters/donnie/preview.png" height="84" alt="Donnie Deals" /> | **Donnie Deals** | `"Donnie"` | Lighthearted parody tycoon flexing accordion hands and bragging about your tremendous builds. | [donnie.consuelachar](community-characters/donnie/donnie.consuelachar) |
 | <img src="community-characters/krampus/preview.png" height="84" alt="Krampus" /> | **Krampus** | `"Krampus"` | Booming Alpine demon who freezes your thermostat and rattles iron chains. *"Naughty, naughty!"* | [krampus.consuelachar](community-characters/krampus/krampus.consuelachar) |
 | <img src="community-characters/wizard/preview.png" height="84" alt="Cosmic Wizard" /> | **Cosmic Wizard** | `"Wizard"` | Ancient bearded sorcerer blissfully baked on cosmic haze. *"Behold, mortal... far out."* | [wizard.consuelachar](community-characters/wizard/wizard.consuelachar) |
 | <img src="community-characters/sakura/preview.png" height="84" alt="Sakura" /> | **Sakura** | `"Sakura"` | Playful, bubbly beach-episode anime assistant. *"Hey cutie! Your pull request passed!"* | [sakura.consuelachar](community-characters/sakura/sakura.consuelachar) |
@@ -149,9 +149,10 @@ This repo ships two ready-to-run AI agent skills:
 ### 1. [`skills/make-consuela-character/`](skills/make-consuela-character/SKILL.md) — End-to-End Character Builder
 ```text
 skills/make-consuela-character/
-├── SKILL.md                      # Step-by-step agent playbook
+├── SKILL.md                      # One-shot agent playbook (parody-safe, cyclical loops, zero-jitter QA)
 └── scripts/
-    ├── slice_sprites.py          # Slices 4x2 + 2x2 sheets, strips white/green bg, normalizes 512px baseline
+    ├── slice_sprites.py          # Uniform canvas, VFX ink-wall dehalo, torso walk-lock & consensus mouth-lock
+    ├── qa_preview.py             # 24fps dark-bg 3-panel QA video + automated drift/halo gate
     ├── synth_voice.py            # Designs & locks an original voice locally via Qwen3-TTS VoiceDesign MLX
     └── pack_character.py         # Validates PNG/WAV magic headers & packs <id>.consuelachar
 ```
