@@ -43,8 +43,8 @@ Before generating assets, define:
 Generate **two** sprite sheets on a **pure flat `#FFFFFF` solid white background** (no shadows on floor, no gray gradients, no text labels, no borders or grid lines, bold black cartoon ink outlines so background removal is razor-clean):
 
 1. **Sheet A — Walk, Idle & Talk (`4 columns × 2 rows`, 16:9 or 2:1 landscape):**
-   - **Row 1 (left to right):** `walk_0`, `walk_1`, `walk_2`, `walk_3` — full-body 4-frame side/3-quarter walking cycle, identical character height and style, plenty of white margin around each figure so figures never touch.
-   - **Row 2 (left to right):** `idle` (neutral closed-mouth standing pose), `talk_1` (mouth slightly open), `talk_2` (mouth medium open, expressive), `talk_3` (mouth wide open shouting/speaking).
+   - **Row 1 (left to right):** `walk_0`, `walk_1`, `walk_2`, `walk_3` — full-body 4-frame side/3-quarter walking cycle **facing RIGHT** (canonical Consuela orientation so `walkIn`/`walkOut` mirror cleanly from either screen edge), identical character height and style, plenty of white margin around each figure so figures never touch.
+   - **Row 2 (left to right):** `idle` (neutral closed-mouth standing pose **facing 3/4 RIGHT**), `talk_1` (mouth slightly open), `talk_2` (mouth medium open, expressive), `talk_3` (mouth wide open shouting/speaking).
 2. **Sheet B — Signature Thinking Loop (`2 columns × 2 rows`, 1:1 square):**
    - `think_0`, `think_1`, `think_2`, `think_3` — 4-frame looping animation of the character's signature idle/thinking gag (e.g. pacing, twitching, head-scratching, shredding, drinking coffee), same art style and proportions as Sheet A.
 

@@ -6,16 +6,16 @@
 
 **Windowless, transparent cartoon characters that literally walk out onto your screen, roast your thermostat, flip your Home Assistant lights, boss around your [Carnivore.ai](https://carnivore.ai) AI coding agents, and clone any voice 100% locally on Apple Silicon.**
 
-[![Watch Consuela in Action — All 5 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://adoom666.github.io/consuela/)
+[![Watch Consuela in Action — All 9 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://adoom666.github.io/consuela/)
 
-**▲ Click the image above to play the 45-second action demo in your browser with sound** *(all 5 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Open Player](https://adoom666.github.io/consuela/) · [Download MP4](https://github.com/Adoom666/consuela/releases/download/v1.0.0/consuela-demo.mp4)
+**▲ Click the image above to play the action demo in your browser with sound** *(all 9 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Open Player](https://adoom666.github.io/consuela/) · [Download MP4](https://github.com/Adoom666/consuela/releases/download/v1.1.0/consuela-demo.mp4)
 
 <p>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-111216?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="Local Qwen3-TTS" src="https://img.shields.io/badge/Voice-100%25%20Local%20Qwen3--TTS-5AB2FF?style=for-the-badge" />
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-Direct%20Control-34D399?style=for-the-badge&logo=homeassistant&logoColor=white" />
   <a href="https://carnivore.ai"><img alt="Carnivore.ai MCP" src="https://img.shields.io/badge/Carnivore.ai-MCP%20Agent%20Links-A78BFA?style=for-the-badge" /></a>
-  <img alt="Plugin System" src="https://img.shields.io/badge/Plugins-.consuelachar%20Bundles-F59E0B?style=for-the-badge" />
+  <img alt="Plugin System" src="https://img.shields.io/badge/Plugins-6%20Ready%20.consuelachar%20Packs-F59E0B?style=for-the-badge" />
 </p>
 
 </div>
@@ -26,11 +26,11 @@
 
 Because yelling at Siri to turn off the office lights only to hear *"I found some web results for 'orifice fights'"* is a crime against humanity.
 
-With **Consuela**, you just say a character's name out loud — **"Consuela!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Hey Ren!"**, **"Stimpy!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery Slayer solo, ripping a cosmic space bong, having a neurotic chihuahua meltdown), lip-syncs their answer in their own cloned voice, and walks right back off screen.
+With **Consuela**, you just say a character's name out loud — **"Consuela!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Krampus!"**, **"Wizard!"**, **"Sakura!"**, **"Overlord!"**, **"Vex!"**, **"Igor!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery Slayer solo, ripping a cosmic space bong, rattling iron chains, levitating with a rainbow orb, pulling a sparking Frankenstein breaker switch), lip-syncs their answer in their own cloned voice, and walks right back off screen.
 
 Mac on mute during a Zoom call? They automatically pop a **comic-book speech bubble** right next to their mouth instead of blowing up your meeting.
 
-![Consuela Cast — Consuela, Kerry King, Spaceman, Ren Höek, and Stimpy](docs/screenshots/hero-cast.png)
+![Consuela 9-Character Cast — Consuela, Kerry King, Spaceman, Krampus, Cosmic Wizard, Sakura, Lord Malakor, Vex, and Igor](docs/screenshots/hero-cast.png)
 
 ---
 
@@ -42,7 +42,7 @@ Mac on mute during a Zoom call? They automatically pop a **comic-book speech bub
 | **Kerry King** | `"Hey Kerry"` | Slayer thrash-metal legend. *"Hell yeah, lights are dead."* | Headbangs & shreds guitar while inferno flames erupt |
 | **Spaceman** | `"Spaceman"` | Deep-voiced stoned astronaut drifting in orbit. *"Whoa... duuude."* | Rips a space bong through his spacesuit with smoke & coughs |
 
-...plus **Ren Höek** & **Stimpy** ready to import in `community-characters/` (and an all-in-one AI skill to conjure literally *anyone* else in 5 minutes).
+...plus **6 ready-to-import community characters** (`Krampus`, `Cosmic Wizard`, `Sakura`, `Lord Malakor`, `Vex`, `Igor`) waiting in `community-characters/` — and two all-in-one AI skills to conjure literally *anyone* else in 5 minutes!
 
 ---
 
@@ -118,25 +118,30 @@ cd consuela
 
 ## Community Character Packs (Download & Import!)
 
-Every character is a single portable `.consuelachar` zip file containing transparent 512px sprites, cloned voice WAVs, wake words, and personality prompts.
+Every character is a single portable `.consuelachar` zip file containing transparent 512px sprites, 100% original local VoiceDesign WAVs, wake words, and personality prompts.
 
 To install any character below: **Download the `.consuelachar` file → Menu Bar → Settings → Characters → Import.** Done. Zero restarts.
 
 | Preview | Character | Wake Phrase | Vibe | Download |
 | :---: | :--- | :--- | :--- | :--- |
-| <img src="community-characters/ren/preview.png" height="84" alt="Ren Höek" /> | **Ren Höek** | `"Hey Ren"` | Neurotic, high-strung chihuahua with bloodshot eyes and manic thinking loop. *"You eediot!"* | [ren.consuelachar](community-characters/ren/ren.consuelachar) |
-| <img src="community-characters/stimpy/preview.png" height="84" alt="Stimpy" /> | **Stimpy** | `"Stimpy"` | Lovable goofy red Manx cat bursting with pure chaotic joy. *"Oh, JOY! Happy happy joy joy!"* | [stimpy.consuelachar](community-characters/stimpy/stimpy.consuelachar) |
+| <img src="community-characters/krampus/preview.png" height="84" alt="Krampus" /> | **Krampus** | `"Krampus"` | Booming Alpine demon who freezes your thermostat and rattles iron chains. *"Naughty, naughty!"* | [krampus.consuelachar](community-characters/krampus/krampus.consuelachar) |
+| <img src="community-characters/wizard/preview.png" height="84" alt="Cosmic Wizard" /> | **Cosmic Wizard** | `"Wizard"` | Ancient bearded sorcerer blissfully baked on cosmic haze. *"Behold, mortal... far out."* | [wizard.consuelachar](community-characters/wizard/wizard.consuelachar) |
+| <img src="community-characters/sakura/preview.png" height="84" alt="Sakura" /> | **Sakura** | `"Sakura"` | Playful, bubbly beach-episode anime assistant. *"Hey cutie! Your pull request passed!"* | [sakura.consuelachar](community-characters/sakura/sakura.consuelachar) |
+| <img src="community-characters/villain/preview.png" height="84" alt="Lord Malakor" /> | **Lord Malakor** | `"Overlord"` | Creepy ancient evil-lair mastermind treating every light switch like world domination. | [villain.consuelachar](community-characters/villain/villain.consuelachar) |
+| <img src="community-characters/goth_girl/preview.png" height="84" alt="Vex" /> | **Vex** | `"Vex"` | Outrageously dramatic 90s goth girl brooding in platform boots with fluttering bats. | [goth_girl.consuelachar](community-characters/goth_girl/goth_girl.consuelachar) |
+| <img src="community-characters/igor/preview.png" height="84" alt="Igor" /> | **Igor** | `"Igor"` | Frankenstein's hunchbacked lab minion throwing giant sparking breaker switches. *"Yes, Master!"* | [igor.consuelachar](community-characters/igor/igor.consuelachar) |
 
-*(Both Ren & Stimpy were built end-to-end using the all-in-one skill below!)*
+*(All 6 packs above were built end-to-end using the included AI skill below!)*
 
 ---
 
-## Make Your Own Character in 5 Minutes (All-in-One AI Skill!)
+## Make Your Own Character in 5 Minutes (Included AI Skills!)
 
-Want **Bender**, **Rick Sanchez**, **GLaDOS**, **Snoop Dogg**, **Skeletor**, or your own original mascot walking across your desktop?
+Want **your own original mascot**, a **pirate captain**, a **gothic vampire**, or **your own voice** walking across your desktop?
 
-This repo ships a complete, battle-tested AI agent skill in [`skills/make-consuela-character/`](skills/make-consuela-character/SKILL.md) with automated sprite-slicing, local voice synthesis, and bundle-packing scripts:
+This repo ships two ready-to-run AI agent skills:
 
+### 1. [`skills/make-consuela-character/`](skills/make-consuela-character/SKILL.md) — End-to-End Character Builder
 ```text
 skills/make-consuela-character/
 ├── SKILL.md                      # Step-by-step agent playbook
@@ -146,13 +151,15 @@ skills/make-consuela-character/
     └── pack_character.py         # Validates PNG/WAV magic headers & packs <id>.consuelachar
 ```
 
-### How to Use the Skill
+### 2. [`skills/prep-consuela-voice/`](skills/prep-consuela-voice/SKILL.md) — Drop Your Own Recordings Folder
+Record 6–8 seconds of yourself (Voice Memos, `.wav`, `.m4a`, `.mp3`, `.flac`) in a folder and point `prep_voice.py` at it — converts to exact **24 kHz mono 16-bit PCM `ref_locked.wav`**, trims dead air, normalizes to `-1 dB`, validates headers, and updates `character.json` automatically.
 
-1. Copy `skills/make-consuela-character` into your agent's skills folder (e.g. `~/.agents/skills/make-consuela-character` or `~/.claude/skills/make-consuela-character`).
+### How to Use the Skills
+
+1. Copy `skills/make-consuela-character` (and `skills/prep-consuela-voice`) into your agent's skills folder (e.g. `~/.agents/skills/` or `~/.claude/skills/`).
 2. Tell Claude Code, Codex, Antigravity, [Carnivore.ai](https://carnivore.ai), or Cursor:
    > *"Use the `make-consuela-character` skill to create a `<Character Name>` character for Consuela."*
-3. Your agent will design the prompt, generate the sprite sheets, run `slice_sprites.py` for clean transparent cutouts, synthesize a custom local voice with `synth_voice.py`, pack `<id>.consuelachar` with `pack_character.py`, and live-import it straight into your running app!
-4. Love what you made? Submit a PR to add your `.consuelachar` to `community-characters/` — see [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Submit a PR to add your `.consuelachar` to `community-characters/` — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
