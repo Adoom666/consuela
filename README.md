@@ -151,12 +151,12 @@ skills/make-consuela-character/
     └── pack_character.py         # Validates PNG/WAV magic headers & packs <id>.consuelachar
 ```
 
-### 2. [`skills/prep-consuela-voice/`](skills/prep-consuela-voice/SKILL.md) — Drop Your Own Recordings Folder
-Record 6–8 seconds of yourself (Voice Memos, `.wav`, `.m4a`, `.mp3`, `.flac`) in a folder and point `prep_voice.py` at it — converts to exact **24 kHz mono 16-bit PCM `ref_locked.wav`**, trims dead air, normalizes to `-1 dB`, validates headers, and updates `character.json` automatically.
+### 2. [`skills/clone-voice/`](skills/clone-voice/SKILL.md) — Drop Your Own Recordings Folder
+Record 6–8 seconds of yourself (Voice Memos, `.wav`, `.m4a`, `.mp3`, `.flac`) in a folder and point `scripts/clone_voice.py` at it — converts to exact **24 kHz mono 16-bit PCM `ref_locked.wav`**, trims dead air, normalizes to `-1 dB`, validates headers, and updates `character.json` automatically.
 
 ### How to Use the Skills
 
-1. Copy `skills/make-consuela-character` (and `skills/prep-consuela-voice`) into your agent's skills folder (e.g. `~/.agents/skills/` or `~/.claude/skills/`).
+1. Copy `skills/make-consuela-character` (and `skills/clone-voice`) into your agent's skills folder (e.g. `~/.agents/skills/` or `~/.claude/skills/`).
 2. Tell Claude Code, Codex, Antigravity, [Carnivore.ai](https://carnivore.ai), or Cursor:
    > *"Use the `make-consuela-character` skill to create a `<Character Name>` character for Consuela."*
 3. Submit a PR to add your `.consuelachar` to `community-characters/` — see [CONTRIBUTING.md](CONTRIBUTING.md).
