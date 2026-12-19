@@ -25,6 +25,79 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 
+def _dilate_bool(m: np.ndarray, radius: int = 1) -> np.ndarray:
+    out = m.copy()
+    for _ in range(radius):
+        p = np.pad(out, 1, mode="constant", constant_values=False)
+        out = (
+            p[:-2, :-2] | p[:-2, 1:-1] | p[:-2, 2:] |
+            p[1:-1, :-2] | p[1:-1, 1:-1] | p[1:-1, 2:] |
+            p[2:, :-2] | p[2:, 1:-1] | p[2:, 2:]
+        )
+    return out
+
+
+def _min3(x: np.ndarray) -> np.ndarray:
+    p = np.pad(x, 1, mode="edge")
+    return np.minimum.reduce([
+        p[:-2, :-2], p[:-2, 1:-1], p[:-2, 2:],
+        p[1:-1, :-2], p[1:-1, 1:-1], p[1:-1, 2:],
+        p[2:, :-2], p[2:, 1:-1], p[2:, 2:],
+    ])
+
+
+def decontaminate_white_matte(im: Image.Image) -> Image.Image:
+    """Ink-wall-bounded VFX white-background decontamination & smooth alpha-blended edges.
+    Walks at most 2px inward from transparent exterior and hard-stops at dark ink outlines,
+    solving C = alpha*F + (1-alpha)*255 to replace bright white-bg anti-alias fringe with
+    smooth dark-ink alpha blends without touching interior whites (coats, eyes, shirts)."""
+    arr = np.array(im.convert("RGBA"), dtype=np.float32)
+    r, g, b, a = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2], arr[:, :, 3]
+    lum = (r + g + b) / 3.0
+    chroma = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+
+    trans = a < 12
+    dark_ink = (a > 180) & (lum < 95)
+    has_dark = _dilate_bool(dark_ink, 3)
+
+    ink_r = np.where(dark_ink, r, 255.0)
+    ink_g = np.where(dark_ink, g, 255.0)
+    ink_b = np.where(dark_ink, b, 255.0)
+    for _ in range(3):
+        ink_r, ink_g, ink_b = _min3(ink_r), _min3(ink_g), _min3(ink_b)
+    ink_lum = (ink_r + ink_g + ink_b) / 3.0
+
+    fringe_cand = (~trans) & (~dark_ink) & has_dark & (chroma < 48) & (lum > ink_lum + 20.0) & (lum > 75.0)
+    f1 = _dilate_bool(trans, 1) & fringe_cand
+    f2 = _dilate_bool(f1, 1) & fringe_cand & (~f1)
+    semi_ext = _dilate_bool(trans, 1) & (~trans) & (a < 235) & (lum > 105) & (chroma < 52) & has_dark
+    fix = f1 | f2 | semi_ext
+
+    denom = np.maximum(255.0 - ink_lum, 30.0)
+    est_alpha = np.clip((255.0 - lum) / denom, 0.0, 1.0)
+    est_alpha = np.where(f1 & (est_alpha < 0.20), 0.0, est_alpha)
+    new_a = np.where(fix, np.minimum(a, est_alpha * 255.0), a)
+
+    out = arr.copy()
+    out[:, :, 0] = np.where(fix, ink_r, r)
+    out[:, :, 1] = np.where(fix, ink_g, g)
+    out[:, :, 2] = np.where(fix, ink_b, b)
+    out[:, :, 3] = new_a
+
+    alpha_im = Image.fromarray(np.clip(out[:, :, 3], 0, 255).astype(np.uint8), mode="L")
+    a_orig = np.array(alpha_im, dtype=np.float32)
+    a_blur = np.array(alpha_im.filter(ImageFilter.GaussianBlur(0.55)), dtype=np.float32)
+    aa_band = _dilate_bool(a_orig < 240, 1) & (~(a_orig < 4))
+    a_final = np.where(aa_band, np.clip((a_blur - 10.0) * (255.0 / 245.0), 0.0, 255.0), a_orig)
+    outer_semi = (a_final > 0) & (a_final < 235) & _dilate_bool(a_final < 12, 1) & has_dark & (lum > ink_lum + 20) & (chroma < 45) & (~dark_ink)
+    out[:, :, 0] = np.where(outer_semi, ink_r, out[:, :, 0])
+    out[:, :, 1] = np.where(outer_semi, ink_g, out[:, :, 1])
+    out[:, :, 2] = np.where(outer_semi, ink_b, out[:, :, 2])
+    out[:, :, 3] = a_final
+
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGBA")
+
+
 def remove_bg_floodfill(im: Image.Image, mode: str = "white", threshold: int = 28) -> Image.Image:
     rgba = im.convert("RGBA")
     arr = np.array(rgba, dtype=np.int16)
@@ -71,16 +144,10 @@ def remove_bg_floodfill(im: Image.Image, mode: str = "white", threshold: int = 2
 
     padded = np.pad(visited, 1, mode="constant", constant_values=True)
     touches_bg = padded[:-2, 1:-1] | padded[2:, 1:-1] | padded[1:-1, :-2] | padded[1:-1, 2:]
-    # Remove 1px bright low-chroma background-matte fringe bordering transparent edges
-    lum = (out[:, :, 0].astype(np.int16) + out[:, :, 1].astype(np.int16) + out[:, :, 2].astype(np.int16)) // 3
-    chroma = np.maximum(np.maximum(out[:, :, 0].astype(np.int16), out[:, :, 1].astype(np.int16)), out[:, :, 2].astype(np.int16)) - np.minimum(np.minimum(out[:, :, 0].astype(np.int16), out[:, :, 1].astype(np.int16)), out[:, :, 2].astype(np.int16))
     if mode == "white":
-        fringe = touches_bg & (~visited) & (lum > 188) & (chroma < 32)
-        out[fringe, 3] = 0
-    else:
-        fringe = touches_bg & (~visited) & (out[:, :, 1].astype(np.int16) > np.maximum(out[:, :, 0], out[:, :, 2]).astype(np.int16) + 20)
-        out[fringe, 3] = 0
-
+        return decontaminate_white_matte(Image.fromarray(out, mode="RGBA"))
+    fringe = touches_bg & (~visited) & (out[:, :, 1].astype(np.int16) > np.maximum(out[:, :, 0], out[:, :, 2]).astype(np.int16) + 20)
+    out[fringe, 3] = 0
     return Image.fromarray(out, mode="RGBA")
 
 
