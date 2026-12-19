@@ -6,16 +6,16 @@
 
 **Windowless, transparent cartoon characters that literally walk out onto your screen, roast your thermostat, flip your Home Assistant lights, boss around your [Carnivore.ai](https://carnivore.ai) AI coding agents, and clone any voice 100% locally on Apple Silicon.**
 
-[![Watch Consuela in Action — All 9 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://adoom666.github.io/consuela/)
+[![Watch Consuela in Action — All 14 Characters with Real Local Voices](docs/screenshots/video-poster.png)](https://adoom666.github.io/consuela/)
 
-**▲ Click the image above to play the action demo in your browser with sound** *(all 9 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Open Player](https://adoom666.github.io/consuela/) · [Download MP4](https://github.com/Adoom666/consuela/releases/download/v1.1.0/consuela-demo.mp4)
+**▲ Click the image above to play the action demo in your browser with sound** *(all 14 characters, real local Qwen3-TTS voices, animations, Home Assistant & [Carnivore.ai](https://carnivore.ai))* · [Open Player](https://adoom666.github.io/consuela/) · [Download MP4](https://github.com/Adoom666/consuela/releases/download/v1.2.0/consuela-demo.mp4)
 
 <p>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-111216?style=for-the-badge&logo=apple&logoColor=white" />
   <img alt="Local Qwen3-TTS" src="https://img.shields.io/badge/Voice-100%25%20Local%20Qwen3--TTS-5AB2FF?style=for-the-badge" />
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-Direct%20Control-34D399?style=for-the-badge&logo=homeassistant&logoColor=white" />
   <a href="https://carnivore.ai"><img alt="Carnivore.ai MCP" src="https://img.shields.io/badge/Carnivore.ai-MCP%20Agent%20Links-A78BFA?style=for-the-badge" /></a>
-  <img alt="Plugin System" src="https://img.shields.io/badge/Plugins-6%20Ready%20.consuelachar%20Packs-F59E0B?style=for-the-badge" />
+  <img alt="Plugin System" src="https://img.shields.io/badge/Plugins-11%20Ready%20.consuelachar%20Packs-F59E0B?style=for-the-badge" />
 </p>
 
 </div>
@@ -26,11 +26,11 @@
 
 Because yelling at Siri to turn off the office lights only to hear *"I found some web results for 'orifice fights'"* is a crime against humanity.
 
-With **Consuela**, you just say a character's name out loud — **"Consuela!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Krampus!"**, **"Wizard!"**, **"Sakura!"**, **"Overlord!"**, **"Vex!"**, **"Igor!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery Slayer solo, ripping a cosmic space bong, rattling iron chains, levitating with a rainbow orb, pulling a sparking Frankenstein breaker switch), lip-syncs their answer in their own cloned voice, and walks right back off screen.
+With **Consuela**, you just say a character's name out loud — **"Consuela!"**, **"Hey Kerry!"**, **"Spaceman!"**, **"Cartman!"**, **"Hey Rick!"**, **"Morty!"**, **"Stimpy!"**, **"Trump!"**, **"Krampus!"**, **"Wizard!"**, **"Sakura!"**, **"Overlord!"**, **"Vex!"**, **"Igor!"** — and an actual borderless cartoon character **walks straight onto your desktop over your windows**, does their signature waiting animation while working (wiping your desktop glass, shredding a fiery Slayer solo, ripping a cosmic space bong, munching Cheesy Poofs, tinkering with a portal gun, biting fingernails, smashing the History Eraser Button, rattling iron chains, levitating with a rainbow orb, pulling a sparking Frankenstein breaker switch), lip-syncs their answer in their own cloned voice, and walks right back off screen.
 
 Mac on mute during a Zoom call? They automatically pop a **comic-book speech bubble** right next to their mouth instead of blowing up your meeting.
 
-![Consuela 9-Character Cast — Consuela, Kerry King, Spaceman, Krampus, Cosmic Wizard, Sakura, Lord Malakor, Vex, and Igor](docs/screenshots/hero-cast.png)
+![Consuela 14-Character Cast — Consuela, Kerry King, Spaceman, Cartman, Rick, Morty, Stimpy, Trump, Krampus, Cosmic Wizard, Sakura, Lord Malakor, Vex, and Igor](docs/screenshots/hero-cast.png)
 
 ---
 
@@ -42,7 +42,7 @@ Mac on mute during a Zoom call? They automatically pop a **comic-book speech bub
 | **Kerry King** | `"Hey Kerry"` | Slayer thrash-metal legend. *"Hell yeah, lights are dead."* | Headbangs & shreds guitar while inferno flames erupt |
 | **Spaceman** | `"Spaceman"` | Deep-voiced stoned astronaut drifting in orbit. *"Whoa... duuude."* | Rips a space bong through his spacesuit with smoke & coughs |
 
-...plus **6 ready-to-import community characters** (`Krampus`, `Cosmic Wizard`, `Sakura`, `Lord Malakor`, `Vex`, `Igor`) waiting in `community-characters/` — and two all-in-one AI skills to conjure literally *anyone* else in 5 minutes!
+...plus **11 ready-to-import community characters** (`Cartman`, `Rick`, `Morty`, `Stimpy`, `Trump`, `Krampus`, `Cosmic Wizard`, `Sakura`, `Lord Malakor`, `Vex`, `Igor`) waiting in `community-characters/` — and two all-in-one AI skills to conjure literally *anyone* else in 5 minutes!
 
 ---
 
@@ -124,6 +124,11 @@ To install any character below: **Download the `.consuelachar` file → Menu Bar
 
 | Preview | Character | Wake Phrase | Vibe | Download |
 | :---: | :--- | :--- | :--- | :--- |
+| <img src="community-characters/cartman/preview.png" height="84" alt="Cartman" /> | **Cartman** | `"Cartman"` | Bossy, snarky fourth-grader who munches Cheesy Poofs while running your smart home. *"Respect my authoritah!"* | [cartman.consuelachar](community-characters/cartman/cartman.consuelachar) |
+| <img src="community-characters/rick/preview.png" height="84" alt="Rick" /> | **Rick** | `"Hey Rick"` | Cynical sci-fi genius grandpa tinkering with his portal gun while roasting your test suite. | [rick.consuelachar](community-characters/rick/rick.consuelachar) |
+| <img src="community-characters/morty/preview.png" height="84" alt="Morty" /> | **Morty** | `"Morty"` | Nervous, stuttering sidekick panicking while flipping your lights and pinging your agents. *"Aw geez!"* | [morty.consuelachar](community-characters/morty/morty.consuelachar) |
+| <img src="community-characters/stimpy/preview.png" height="84" alt="Stimpy" /> | **Stimpy** | `"Stimpy"` | Lovable goofy cartoon cat obsessing over the History Eraser Button. *"Happy happy joy joy!"* | [stimpy.consuelachar](community-characters/stimpy/stimpy.consuelachar) |
+| <img src="community-characters/trump/preview.png" height="84" alt="Trump" /> | **Trump** | `"Trump"` | Lighthearted caricature flexing accordion hands and bragging about your tremendous builds. | [trump.consuelachar](community-characters/trump/trump.consuelachar) |
 | <img src="community-characters/krampus/preview.png" height="84" alt="Krampus" /> | **Krampus** | `"Krampus"` | Booming Alpine demon who freezes your thermostat and rattles iron chains. *"Naughty, naughty!"* | [krampus.consuelachar](community-characters/krampus/krampus.consuelachar) |
 | <img src="community-characters/wizard/preview.png" height="84" alt="Cosmic Wizard" /> | **Cosmic Wizard** | `"Wizard"` | Ancient bearded sorcerer blissfully baked on cosmic haze. *"Behold, mortal... far out."* | [wizard.consuelachar](community-characters/wizard/wizard.consuelachar) |
 | <img src="community-characters/sakura/preview.png" height="84" alt="Sakura" /> | **Sakura** | `"Sakura"` | Playful, bubbly beach-episode anime assistant. *"Hey cutie! Your pull request passed!"* | [sakura.consuelachar](community-characters/sakura/sakura.consuelachar) |
@@ -131,7 +136,7 @@ To install any character below: **Download the `.consuelachar` file → Menu Bar
 | <img src="community-characters/goth_girl/preview.png" height="84" alt="Vex" /> | **Vex** | `"Vex"` | Outrageously dramatic 90s goth girl brooding in platform boots with fluttering bats. | [goth_girl.consuelachar](community-characters/goth_girl/goth_girl.consuelachar) |
 | <img src="community-characters/igor/preview.png" height="84" alt="Igor" /> | **Igor** | `"Igor"` | Frankenstein's hunchbacked lab minion throwing giant sparking breaker switches. *"Yes, Master!"* | [igor.consuelachar](community-characters/igor/igor.consuelachar) |
 
-*(All 6 packs above were built end-to-end using the included AI skill below!)*
+*(All 11 packs above were built end-to-end using the included AI skills below!)*
 
 ---
 
