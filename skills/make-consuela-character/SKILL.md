@@ -44,30 +44,35 @@ Generate **two** sprite sheets on a **pure flat `#FFFFFF` solid white background
 
 1. **Sheet A — Walk, Idle & Talk (`4 columns × 2 rows`, 16:9 or 2:1 landscape):**
    - **Row 1 (left to right):** `walk_0`, `walk_1`, `walk_2`, `walk_3` — full-body 4-frame side/3-quarter walking cycle **facing RIGHT** (canonical Consuela orientation so `walkIn`/`walkOut` mirror cleanly from either screen edge), identical character height and style, plenty of white margin around each figure so figures never touch.
-   - **Row 2 (left to right):** `idle` (neutral closed-mouth standing pose **facing 3/4 RIGHT**), `talk_1` (mouth slightly open), `talk_2` (mouth medium open, expressive), `talk_3` (mouth wide open shouting/speaking).
+   - **Row 2 (left to right) — LOCKED BODY / MOUTH-ONLY LIP-SYNC (CRITICAL!):** `idle` (neutral closed-mouth standing pose **facing 3/4 RIGHT**), `talk_1` (mouth slightly open), `talk_2` (mouth medium open), `talk_3` (mouth wide open speaking). **ALL FOUR ROW-2 FRAMES MUST HAVE THE EXACT SAME STANDING BODY, FEET, ARMS, HANDS, HEAD ANGLE, AND PROPS — ONLY THE MOUTH OPENS PROGRESSIVELY** (just like built-in Consuela and Kerry King). **NEVER** give `talk_1..3` different wild arm gestures or shifting poses — audio lip-sync switches frames at 15–30 Hz, so different arm/body poses cause violent full-body shaking!
 2. **Sheet B — Signature Thinking Loop (`2 columns × 2 rows`, 1:1 square):**
-   - `think_0`, `think_1`, `think_2`, `think_3` — 4-frame looping animation of the character's signature idle/thinking gag (e.g. pacing, twitching, head-scratching, shredding, drinking coffee), same art style and proportions as Sheet A.
+   - `think_0`, `think_1`, `think_2`, `think_3` — 4-frame looping animation of the character's signature idle/thinking gag (e.g. pacing, twitching, head-scratching, shredding, drinking coffee), same art style, scale, and **consistent RIGHT-facing orientation** as Sheet A so flipping on walk-in keeps them facing inward cleanly until walk-out.
 
 ### Visual Consistency Rules
 - Keep thick black ink outlines completely closed around the silhouette — open white highlights at the outer edge can bleed during flood-fill background removal.
 - Never put ground shadows, floor lines, speech bubbles, or frame numbers on the sheet.
 - Visually inspect both sheets before slicing. If any frame overlaps its neighbor or cuts off hands/feet, regenerate that sheet.
 
-## Step 3: Slice, Strip Backgrounds & Baseline-Normalize
+## Step 3: Slice, Strip Backgrounds & Zero-Jitter Stabilization
 
-Run the bundled `scripts/slice_sprites.py` to slice both sheets into transparent `RGBA` PNGs normalized to identical height (`512px`) and foot baseline:
+Run the bundled `scripts/slice_sprites.py` to slice both sheets into transparent `RGBA` PNGs normalized onto **ONE uniform `(canvas_w, 512)` canvas** with shared body scale, foot-centroid anchoring, and automatic **mouth-lock stabilization** (ON by default):
 
 ```bash
 python3 scripts/slice_sprites.py \
   --main-sheet /path/to/sheet_a.png \
   --think-sheet /path/to/sheet_b.png \
   --out-dir /path/to/work/<id>/sprites \
-  --height 512
+  --height 512 \
+  --contact-sheet /path/to/work/<id>_contact.png
 ```
 
-- Inspect the generated `sprites/contact_sheet.png` (written outside `sprites/` or deleted before packing) to confirm every frame has clean alpha, no floating white speckles, and matching character scale.
-- If a character has bright white clothing/eyes that touch the outer border, pass `--threshold 18` (tighter white tolerance) or `--bg-mode chromakey` if you generated on bright `#00FF00` chroma green.
-- If a character has **no** pure-white clothing/fur and arms/legs enclose white background pockets (e.g. hands on hips or gripping head), pass `--punch-enclosed-white` to cleanly knock out those interior holes automatically.
+What `slice_sprites.py` enforces automatically (preventing any talking shake or horizontal teleporting):
+- **Uniform Canvas (`canvas_w × 512`)**: All 12 frames share the exact same pixel dimensions and foot-centroid anchor (`anchor_x, foot_y`) so transitioning between walk, think, and talk never shifts the character sideways.
+- **Uniform Body Scale**: Scale is derived from `idle.png` so raised arms/props never shrink the character's body vertically.
+- **Consensus Mouth-Lock (`--lock-talk-body`, default ON)**: Aligns `talk_1..3` heads onto `idle.png` via 2D normalized cross-correlation, locates the single consensus mouth center across all 3 talking frames, and softly composites **only** the mouth/jaw oval onto `idle.png`'s frozen body (`0.00px` body/foot drift). Pass `--no-lock-talk-body` only if you hand-painted pixel-identical talk frames already.
+- **Existing Folder Repair**: Pass `--stabilize-dir /path/to/sprites` to re-anchor and mouth-lock an already-sliced character folder in place.
+- **Mandatory Zero-Jitter QA Gate**: Before packing, inspect `<id>_contact.png` (saved outside `sprites/`) and verify stdout reports `max talk foot drift=0.00px`, identical `(canvas_w, 512)` across all 12 frames, clean alpha, and natural mouth opening across `idle -> talk_1 -> talk_2 -> talk_3`.
+- If a character has bright white clothing/eyes touching the outer border, pass `--threshold 18` or `--bg-mode chromakey`. Only pass `--punch-enclosed-white` when the character has **no** pure-white clothing, fur, or large white eyes.
 
 ## Step 4: Synthesize Voice Reference & Wake Ack (100% Local)
 
