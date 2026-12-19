@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Instant CLI trigger for demo videos (character: consuela|kerry|psychonaut):
+#   ./say "Hell yeah, deploy is live." idle auto kerry
+#   ./say "No... no... Deploy finished." no_no auto consuela
+#   ./say "Whoa... duuude, deploy is orbiting cleanly." smoke auto psychonaut
+set -euo pipefail
+MSG="${1:-Mr. Adam. We need more Lemon Pledge.}"
+ANIM="${2:-idle}"
+BUBBLE="${3:-auto}"
+CHAR="${4:-consuela}"
+python3 -c '
+import json, sys, urllib.request
+body = json.dumps({
+    "message": sys.argv[1],
+    "animation": sys.argv[2],
+    "in_character": False,
+    "show_bubble": sys.argv[3],
+    "character": sys.argv[4],
+}).encode()
+req = urllib.request.Request("http://127.0.0.1:5077/notify", data=body, headers={"Content-Type": "application/json"})
+with urllib.request.urlopen(req, timeout=15) as r:
+    print(r.read().decode())
+' "$MSG" "$ANIM" "$BUBBLE" "$CHAR"

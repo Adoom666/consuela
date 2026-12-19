@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+Consuela.app/
+voice_tests/
+.DS_Store
+*.log
+/tmp/
