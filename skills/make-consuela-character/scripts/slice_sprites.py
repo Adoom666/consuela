@@ -71,10 +71,12 @@ def remove_bg_floodfill(im: Image.Image, mode: str = "white", threshold: int = 2
 
     padded = np.pad(visited, 1, mode="constant", constant_values=True)
     touches_bg = padded[:-2, 1:-1] | padded[2:, 1:-1] | padded[1:-1, :-2] | padded[1:-1, 2:]
+    # Remove 1px bright low-chroma background-matte fringe bordering transparent edges
     lum = (out[:, :, 0].astype(np.int16) + out[:, :, 1].astype(np.int16) + out[:, :, 2].astype(np.int16)) // 3
+    chroma = np.maximum(np.maximum(out[:, :, 0].astype(np.int16), out[:, :, 1].astype(np.int16)), out[:, :, 2].astype(np.int16)) - np.minimum(np.minimum(out[:, :, 0].astype(np.int16), out[:, :, 1].astype(np.int16)), out[:, :, 2].astype(np.int16))
     if mode == "white":
-        fringe = touches_bg & (~visited) & (lum > 215)
-        out[fringe, 3] = np.minimum(out[fringe, 3], 70)
+        fringe = touches_bg & (~visited) & (lum > 188) & (chroma < 32)
+        out[fringe, 3] = 0
     else:
         fringe = touches_bg & (~visited) & (out[:, :, 1].astype(np.int16) > np.maximum(out[:, :, 0], out[:, :, 2]).astype(np.int16) + 20)
         out[fringe, 3] = 0
@@ -352,12 +354,22 @@ def normalize_and_register_all(
     foot_y = target_height - pad
 
     # 3. Place every frame onto the uniform (canvas_w, target_height) canvas aligned on (anchor_x, foot_y)
+    # Use torso centroid (y=15%..55%) for walk_0..3 so the head/torso never lurches horizontally during strides!
+    def _torso_cx(im_rgba: Image.Image) -> float:
+        a = np.array(im_rgba)
+        ys_, xs_ = np.where(a[:, :, 3] > 24)
+        y0_, y1_ = int(ys_.min()), int(ys_.max())
+        h_ = y1_ - y0_
+        txs_ = xs_[(ys_ >= y0_ + int(h_ * 0.15)) & (ys_ <= y0_ + int(h_ * 0.55))]
+        return float(txs_.mean()) if len(txs_) else float(xs_.mean())
+
     placed: Dict[str, Image.Image] = {}
     for name, sim in scaled.items():
         fcx, fby = anchors[name]
-        px = int(round(anchor_x - fcx))
+        cx_use = _torso_cx(sim) if name.startswith("walk_") else fcx
+        px = int(round(anchor_x - cx_use))
+        px = max(2, min(canvas_w - sim.width - 2, px))
         py = foot_y - fby
-        # Clamp vertically so top never clips off canvas
         if py < 2:
             py = 2
         if py + sim.height > target_height - 2:
